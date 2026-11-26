@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join me on VouchBite</title>
+<meta name="description" content="A restaurant guide made only of your friends. No strangers. No fake reviews.">
+<meta property="og:title" content="Join my circle on VouchBite">
+<meta property="og:description" content="See the places your friends vouch for.">
+<meta property="og:image" content="https://okankaya35.github.io/vouchbite/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .invite { text-align: center; padding-top: 24px; }
+  .invite img { width: 96px; height: 96px; border-radius: 22px; }
+  .code { font-size: 34px; letter-spacing: 8px; font-weight: 800; color: var(--accent, #0E7A4F); margin: 8px 0 20px; }
+  .btn { display: block; padding: 16px; border-radius: 999px; font-weight: 700; text-decoration: none; margin: 12px auto; max-width: 340px; }
+  .primary { background: #0B1F1A; color: #fff; }
+  .ghost { border: 1.5px solid #BFCDC5; color: inherit; }
+  .muted { color: #5F7A6E; font-size: 14px; }
+</style>
+</head>
+<body>
+<main class="invite">
+  <img src="icon.png" alt="VouchBite logo">
+  <h1 id="title">Join my circle on VouchBite</h1>
+  <p class="muted" id="sub">A restaurant guide made only of your friends. No strangers. No fake reviews.</p>
+  <div class="code" id="code"></div>
+  <a class="btn primary" id="open" href="#">Open in VouchBite</a>
+  <a class="btn ghost" id="store" href="https://apps.apple.com/app/id6837823456">Get VouchBite on the App Store</a>
+  <p class="muted" id="hint">New to VouchBite? Install it, sign up, then open this link again (or type the code in Circle → Add a friend).</p>
+</main>
+<script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var code = (params.get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12);
+    var tr = (navigator.language || '').toLowerCase().indexOf('tr') === 0;
+    if (tr) {
+      document.documentElement.lang = 'tr';
+      document.getElementById('title').textContent = 'VouchBite’ta çevreme katıl';
+      document.getElementById('sub').textContent = 'Yalnızca arkadaşlarından oluşan bir restoran rehberi. Yabancı yok. Sahte yorum yok.';
+      document.getElementById('open').textContent = 'VouchBite’ta aç';
+      document.getElementById('store').textContent = 'App Store’dan indir';
+      document.getElementById('hint').textContent = 'VouchBite yeni mi? Yükle, kayıt ol, sonra bu bağlantıyı yeniden aç (ya da kodu Çevre → Arkadaş ekle bölümüne yaz).';
+    }
+    document.getElementById('code').textContent = code;
+    var app = 'vouchbite://invite?code=' + encodeURIComponent(code);
+    document.getElementById('open').setAttribute('href', app);
+    if (code) {
+      // Try the app right away; if it is not installed nothing happens and the page stays.
+      setTimeout(function () { location.href = app; }, 300);
+    }
+  })();
+</script>
+</body>
+</html>
